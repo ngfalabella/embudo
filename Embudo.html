@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esquema Explicativo: El Embudo de Vilma</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            background-color: #fcfbfa;
+            color: #1e1e1e;
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Contenedor Centrado de Max Width 800px */
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border: 1px solid #eae6e1;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Encabezado Estético */
+        header {
+            border-bottom: 2px solid #f4f1ea;
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #e12d2d;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 400;
+            color: #111;
+            line-height: 1.2;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: #e12d2d;
+        }
+
+        .description {
+            font-family: Arial, sans-serif;
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Layout del Mini-Embudo (Checklist + Contenido) */
+        .funnel-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* Barra Lateral Interactiva (Checklist) */
+        .checklist-sidebar {
+            background-color: #ffffff;
+            border: 1px solid #eae6e1;
+            border-radius: 14px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+        }
+
+        .sidebar-title {
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-counter {
+            font-size: 1.4rem;
+            color: #111;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .step-item:hover {
+            background-color: #fcfbfa;
+        }
+
+        .step-item.active {
+            background-color: #f4f1ea;
+        }
+
+        .checkbox-circle {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 50%;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .step-item.completed .checkbox-circle {
+            border-color: #e12d2d;
+            background-color: #e12d2d;
+        }
+
+        .step-item.completed .checkbox-circle::after {
+            content: "✓";
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .step-link-text {
+            font-family: Arial, sans-serif;
+            font-size: 0.8rem;
+            color: #444;
+            line-height: 1.3;
+        }
+
+        .step-link-text strong {
+            display: block;
+            color: #888;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .step-item.active .step-link-text {
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Contenedor de Contenidos Dinámicos */
+        .content-area {
+            min-height: 400px;
+        }
+
+        .funnel-pane {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .funnel-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos de las Tarjetas Interactivas */
+        .pane-tag {
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #e12d2d;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .pane-title {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #111;
+            margin-bottom: 15px;
+        }
+
+        .pane-title em {
+            font-style: italic;
+            color: #e12d2d;
+        }
+
+        .pane-text {
+            font-family: Arial, sans-serif;
+            font-size: 0.95rem;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+
+        /* Estilización de las Capturas de Pantalla Reales */
+        .screenshot-container {
+            width: 100%;
+            border: 1px solid #eae6e1;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #fcfbfa;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.015);
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        /* Bloque de Objetivos de Marketing */
+        .meta-box {
+            background-color: #fcfbfa;
+            border-left: 3px solid #e12d2d;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .meta-box strong {
+            color: #111;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Adaptabilidad Móvil */
+        @media (max-width: 768px) {
+            .funnel-layout {
+                grid-template-columns: 1fr;
+            }
+            .checklist-sidebar {
+                position: relative;
+                top: 0;
+            }
+            body {
+                padding: 10px;
+            }
+            .main-container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <div class="brand-badge">Análisis Estratégico</div>
+            <h1>El Estructura de <em>Embudo de Vilma</em></h1>
+            <p class="description">
+                Un desglose interactivo paso a paso basado en el taller en vivo. Usa el panel lateral para navegar entre las distintas páginas y acciones de conversión.
+            </p>
+        </header>
+
+        <div class="funnel-layout">
+            
+            <aside class="checklist-sidebar">
+                <div class="sidebar-title">
+                    <span>Tu Checklist</span>
+                    <span>Pasos</span>
+                </div>
+                <div class="progress-counter" id="completion-ratio">0/4</div>
+                
+                <div class="step-item active" onclick="switchPane(event, 'pane-entry')">
+                    <div class="checkbox-circle" onclick="toggleCheck(event)"></div>
+                    <div class="step-link-text">
+                        <strong>Punto de Entrada</strong>
+                        Página de Registro
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="switchPane(event, 'pane-gracias')">
+                    <div class="checkbox-circle" onclick="toggleCheck(event)"></div>
+                    <div class="step-link-text">
+                        <strong>Hub Central</strong>
+                        Página de Gracias
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="switchPane(event, 'pane-p1')">
+                    <div class="checkbox-circle" onclick="toggleCheck(event)"></div>
+                    <div class="step-link-text">
+                        <strong>Paso 01</strong>
+                        Cápsulas en WhatsApp
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="switchPane(event, 'pane-p2')">
+                    <div class="checkbox-circle" onclick="toggleCheck(event)"></div>
+                    <div class="step-link-text">
+                        <strong>Paso 02</strong>
+                        Oferta VIP (Tripwire)
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="switchPane(event, 'pane-p3')">
+                    <div class="checkbox-circle" onclick="toggleCheck(event)"></div>
+                    <div class="step-link-text">
+                        <strong>Paso 03</strong>
+                        Agendar al Calendario
+                    </div>
+                </div>
+
+                <div class="step-item" onclick="switchPane(event, 'pane-p4')">
+                    <div class="checkbox-circle" onclick="toggleCheck(event)"></div>
+                    <div class="step-link-text">
+                        <strong>Paso 04</strong>
+                        Invitar Partner (Referido)
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content-area">
+
+                <div id="pane-entry" class="funnel-pane active">
+                    <div class="pane-tag">Fase Inicial • Entry Point</div>
+                    <h2 class="pane-title">Página de Registro y <em>Popup de Captura</em></h2>
+                    <p class="pane-text">
+                        La landing page se enfoca en una promesa clara y agresiva ("Deja de ser el consultor que la IA va a reemplazar"). Para reducir la fricción, el formulario está oculto detrás de un botón de CTA dinámico.
+                    </p>
+                    
+                    <div class="screenshot-container">
+                        <img src="./paso1.png" alt="Página de registro principal de Vilma">
+                    </div>
+
+                    <p class="pane-text" style="font-size: 0.9rem; color: #555;">
+                        Al presionar el botón de reserva, se despliega de inmediato un popup limpio que solicita Nombre, Email y la pregunta de segmentación clave.
+                    </p>
+
+                    <div class="screenshot-container">
+                        <img src="./paso2.png" alt="Popup con los datos de registro">
+                    </div>
+
+                    <div class="meta-box">
+                        <strong>Objetivo Estratégico:</strong>
+                        Capturar el lead calificado minimizando la tasa de rebote (Lead Capture).
+                    </div>
+                </div>
+
+                <div id="pane-gracias" class="funnel-pane">
+                    <div class="pane-tag">Fase de Redirección • Hub Central</div>
+                    <h2 class="pane-title">La Página de <em>Gracias</em></h2>
+                    <p class="pane-text">
+                        En lugar de ser una confirmación simple, esta página funciona como el motor de arranque del micro-embudo secundario. Genera urgencia inmediata advirtiendo que el registro aún no concluye.
+                    </p>
+                    
+                    <div class="screenshot-container">
+                        <img src="./paso3.png" alt="Estructura de la página de gracias">
+                    </div>
+
+                    <div class="meta-box">
+                        <strong>Objetivo Estratégico:</strong>
+                        Generar un flujo guiado (Guided Flow) rompiendo la inercia del usuario mediante un checklist de 4 pasos obligatorios.
+                    </div>
+                </div>
+
+                <div id="pane-p1" class="funnel-pane">
+                    <div class="pane-tag">Paso 01 • Activación de Canal</div>
+                    <h2 class="pane-title">Cápsulas Privadas vía <em>WhatsApp</em></h2>
+                    <p class="pane-text">
+                        El primer paso del checklist invita al usuario a abrir una línea directa de comunicación uno a uno (no canales abiertos, no grupos), prometiendo contenido exclusivo dosificado cada 2 o 3 días.
+                    </p>
+                    
+                    <div class="screenshot-container">
+                        <img src="./paso4.png" alt="Paso 1: Activación de WhatsApp">
+                    </div>
+
+                    <div class="meta-box">
+                        <strong>Objetivo Estratégico:</strong>
+                        Mover al usuario de la bandeja de email (baja apertura) a WhatsApp para maximizar impactos y fidelización (Engagement Loop).
+                    </div>
+                </div>
+
+                <div id="pane-p2" class="funnel-pane">
+                    <div class="pane-tag">Paso 02 • Monetización Temprana</div>
+                    <h2 class="pane-title">Oferta VIP e <em>Inyección de Valor</em></h2>
+                    <p class="pane-text">
+                        Aprovechando el momento de máxima retención, se introduce una oferta "Tripwire" de conversión inmediata: un espacio interactivo enfocado en construir su propio cerebro de consultor mediante Inteligencia Artificial junto a José Villalobos.
+                    </p>
+                    
+                    <div class="screenshot-container">
+                        <img src="./paso5.png" alt="Paso 2: Oferta VIP Especial">
+                    </div>
+
+                    <div class="meta-box">
+                        <strong>Objetivo Estratégico:</strong>
+                        Filtrar rápido a los compradores premium dentro de la lista y amortizar inmediatamente la pauta publicitaria (Early Conversion).
+                    </div>
+                </div>
+
+                <div id="pane-p3" class="funnel-pane">
+                    <div class="pane-tag">Paso 03 • Retención e Impacto</div>
+                    <h2 class="pane-title">Asegurar la Cita en el <em>Calendario</em></h2>
+                    <p class="pane-text">
+                        Se le otorga herramientas de un solo clic para incrustar el evento directamente en Google Calendar, Apple Calendar u Outlook junto al copy motivador: *"Lo que no está en tu calendario, no existe"*.
+                    </p>
+                    
+                    <div class="screenshot-container">
+                        <img src="./paso6.png" alt="Paso 3: Botones de agendamiento">
+                    </div>
+
+                    <div class="meta-box">
+                        <strong>Objetivo Estratégico:</strong>
+                        Reducir drásticamente la tasa de olvido y asegurar la asistencia en vivo el día del lanzamiento (No-Show Protection).
+                    </div>
+                </div>
+
+                <div id="pane-p4" class="funnel-pane">
+                    <div class="pane-tag">Paso 04 • Coeficiente Viral</div>
+                    <h2 class="pane-title">Trae a tu <em>Accountability Partner</em></h2>
+                    <p class="pane-text">
+                        El último paso incentiva al usuario registrado a compartir el taller con un colega de confianza, dándole un cuadro de texto listo con guión estratégico para copiar y pegar en redes o WhatsApp.
+                    </p>
+                    
+                    <div class="screenshot-container">
+                        <img src="./paso7.png" alt="Paso 4: Compartir con referidos">
+                    </div>
+
+                    <div class="meta-box">
+                        <strong>Objetivo Estratégico:</strong>
+                        Adquisición orgánica acelerada utilizando la validación social y confianza de los propios usuarios (Viral Loop).
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Función para cambiar de pestaña activa en el panel lateral
+        function switchPane(event, paneId) {
+            // Evitar conflictos con el clic del checkbox circular
+            if (event.target.classList.contains('checkbox-circle')) return;
+
+            // Desactivar todos los paneles de contenido
+            const panes = document.querySelectorAll('.funnel-pane');
+            panes.forEach(pane => pane.classList.remove('active'));
+
+            // Desactivar links activos en el menú lateral
+            const items = document.querySelectorAll('.step-item');
+            items.forEach(item => item.classList.remove('active'));
+
+            // Activar el panel seleccionado y su botón lateral correspondiente
+            document.getElementById(paneId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Función interactiva para marcar/desmarcar tareas del checklist
+        function toggleCheck(event) {
+            event.stopPropagation(); // Prevenir que active el cambio de panel al presionar el círculo
+            const stepItem = event.target.closest('.step-item');
+            stepItem.classList.toggle('completed');
+            
+            updateProgress();
+        }
+
+        // Función para actualizar dinámicamente el marcador superior de progreso (ej: 2/4)
+        function updateProgress() {
+            // Buscamos cuántos de los pasos marcados como 01 al 04 están completados
+            const completedSteps = document.querySelectorAll('.step-item.completed').length;
+            
+            // Actualizar interfaz del contador lateral
+            const counterElement = document.getElementById('completion-ratio');
+            counterElement.textContent = `${completedSteps}/4`;
+        }
+    </script>
+</body>
+</html>
